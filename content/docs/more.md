@@ -10,6 +10,17 @@ your GitHub App is installed on: tick the ones to add, and what their
 jobs may reach. If the one you want is not listed, **Choose More on
 GitHub…** opens GitHub so that you can install the App on it.
 
+A repository that belongs to someone else's account, a family member's
+say, can be served too. Make this Mac's GitHub App public (on GitHub,
+under Settings, Developer settings, GitHub Apps, your App, Advanced:
+**Make public**), then send them `https://github.com/apps/<your App's
+name>/installations/new`. They choose **Only select repositories** and
+pick the one repository; it then appears in the list here, after your
+own. Before you do: your Mac's App can then read that repository and
+change its settings, and their code and their jobs' secrets run on a
+Mac they do not control. Anyone who has the link can install a public
+App, which gets them nothing: your Mac serves only what you add.
+
 A repository's page has its name and state in the toolbar. The **…**
 button there, and a right-click on the repository in the sidebar, hold
 the rest: rebuild its image, clear its cache, or stop serving it.

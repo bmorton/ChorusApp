@@ -123,6 +123,11 @@ can add it. The repositories share
 the Mac's two VMs; each needs its own `.chorus/image.yaml` and lock, and
 two repositories with the same files share one image.
 
+A repository on someone else's account can be served as well, once you
+have made your App public and they have installed it:
+[Several repositories on one Mac](../more/#several-repositories-on-one-mac)
+says how.
+
 To have a second Mac share the first one's jobs, set it up the same way,
 then open the repository's page in its sidebar and enter the label your
 workflows ask for (the first Mac's `runs-on` label) under **Sharing Jobs
