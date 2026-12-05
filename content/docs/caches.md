@@ -1,6 +1,6 @@
 ---
 title: Caches
-weight: 4
+weight: 5
 ---
 
 A fresh VM for every job would mean compiling everything every time.

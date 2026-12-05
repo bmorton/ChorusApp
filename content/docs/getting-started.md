@@ -120,8 +120,8 @@ To serve another repository from the same Mac, click **+** at the top
 of the sidebar and tick it in the list. If the GitHub App is not
 installed on it yet, **Choose More on GitHub…** opens GitHub so that you
 can add it. The repositories share
-the Mac's two VMs; each needs its own `.chorus/image.yaml` and lock, and
-two repositories with the same files share one image.
+the Mac's two VMs. Each has its own `.chorus/image.yaml` and lock, or
+runs on a [shared image](../shared-images) and needs neither.
 
 To have a second Mac share the first one's jobs, set it up the same way,
 then open the repository's page in its sidebar and enter the label your

@@ -1,6 +1,6 @@
 ---
 title: More repositories and Macs
-weight: 6
+weight: 7
 ---
 
 ## Several repositories on one Mac
@@ -16,8 +16,8 @@ the rest: rebuild its image, clear its cache, or stop serving it.
 
 - The repositories share the Mac's VMs, first come, first served. macOS
   allows two macOS VMs at once, so two jobs run at a time.
-- Each repository needs its own `.chorus/image.yaml` and lock. Two
-  repositories whose files match share one image.
+- Each repository has its own `.chorus/image.yaml` and lock, or runs
+  on a [shared image](../shared-images) and needs neither.
 - Each has its own network mode and its own caches.
 
 {{< shot name="repository-changes" height="952" alt="A repository's page, with two of its settings changed and waiting to be applied." caption="A repository's page. Settings are changed freely and applied together, with one restart of the daemon. This page is in the release after 0.23.0." >}}

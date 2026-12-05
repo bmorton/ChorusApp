@@ -1,6 +1,6 @@
 ---
 title: Devboxes
-weight: 5
+weight: 6
 ---
 
 A devbox is a VM of your own to work in: the same macOS, Xcode and tools
