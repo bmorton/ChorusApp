@@ -3,15 +3,20 @@
     <channel>
         <title>Chorus</title>
         <item>
-            <title>0.38.0</title>
-            <pubDate>Sat, 05 Dec 2026 12:52:52 -0800</pubDate>
+            <title>0.38.1</title>
+            <pubDate>Sat, 05 Dec 2026 15:03:29 -0800</pubDate>
             <link>https://chorus.bmorton.dev/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.38.0</sparkle:fullReleaseNotesLink>
-            <sparkle:version>258</sparkle:version>
-            <sparkle:shortVersionString>0.38.0</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.38.1</sparkle:fullReleaseNotesLink>
+            <sparkle:version>260</sparkle:version>
+            <sparkle:shortVersionString>0.38.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;line-height:1.45;margin:12px 14px}h2{font-size:15px;margin:14px 0 2px}h2:first-of-type{margin-top:0}h3{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:10px 0 2px}ul{margin:0;padding-left:18px}li{margin:2px 0}code{font:12px ui-monospace,monospace}</style>
+<h2>0.38.1</h2>
+<h3>Fixed</h3>
+<ul>
+<li>A shared image no longer reads as "the GitHub App may not read" on a Mac whose App already has Contents access</li>
+</ul>
 <h2>0.38.0</h2>
 <h3>New</h3>
 <ul>
@@ -38,13 +43,8 @@
 <ul>
 <li>This Mac says how many repositories need attention, not how many it serves</li>
 </ul>
-<h2>0.35.0</h2>
-<h3>New</h3>
-<ul>
-<li>Storage shows what your devboxes take on disk</li>
-</ul>
 ]]></description>
-            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.38.0/Chorus-0.38.0.zip" length="18293437" type="application/octet-stream" sparkle:edSignature="xxOUSNjDeQuwfRmhsD8NSdc6pbP1YA1xVsVKUmlokteVIHcJiVvpYY0CsNstTNA6XZ+VLW5SOfcKXpp2+LylAA=="/>
+            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.38.1/Chorus-0.38.1.zip" length="18294430" type="application/octet-stream" sparkle:edSignature="InL5HSEVroJldtqmOMPDXyE8/PtkuHQQv13yr44KjlkfyA+gr2tC2IKVzppuJ/8UPP+uzYPjwjEQ+UCQ8Fz2Bg=="/>
         </item>
     </channel>
 </rss>
