@@ -1,6 +1,6 @@
 ---
 title: Network
-weight: 3
+weight: 4
 ---
 
 What a job may reach is decided on the Mac, outside the VM, where

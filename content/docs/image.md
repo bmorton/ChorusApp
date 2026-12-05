@@ -8,6 +8,9 @@ repository. `.chorus/image.lock`, written by `chorus image lock`, pins
 exactly what that resolved to. Nothing gets into an image except through
 these two files.
 
+Several repositories can instead run on one image kept in one place;
+see [Shared images](../shared-images).
+
 Chorus reads both from the repository's default branch and nowhere else.
 A pull request cannot change what is installed for its own job; a change
 to the manifest takes effect after it merges.
