@@ -3,15 +3,24 @@
     <channel>
         <title>Chorus</title>
         <item>
-            <title>0.37.0</title>
-            <pubDate>Sat, 05 Dec 2026 00:40:31 -0800</pubDate>
+            <title>0.38.0</title>
+            <pubDate>Sat, 05 Dec 2026 12:52:52 -0800</pubDate>
             <link>https://chorus.bmorton.dev/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.37.0</sparkle:fullReleaseNotesLink>
-            <sparkle:version>251</sparkle:version>
-            <sparkle:shortVersionString>0.37.0</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.38.0</sparkle:fullReleaseNotesLink>
+            <sparkle:version>258</sparkle:version>
+            <sparkle:shortVersionString>0.38.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;line-height:1.45;margin:12px 14px}h2{font-size:15px;margin:14px 0 2px}h2:first-of-type{margin-top:0}h3{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:10px 0 2px}ul{margin:0;padding-left:18px}li{margin:2px 0}code{font:12px ui-monospace,monospace}</style>
+<h2>0.38.0</h2>
+<h3>New</h3>
+<ul>
+<li>Add build: auto to a named image and each Mac rebuilds it by itself when it changes</li>
+<li>An image added to your image repository is served within minutes, with no daemon restart</li>
+<li>An image you build for one repository is ready for the others on it at once, not minutes later</li>
+<li>Every repository on a Mac answers to runs-on with the name of any image in your image repository</li>
+<li>The app shows your named images: a sidebar section, a page for each, and the image repository in Settings</li>
+</ul>
 <h2>0.37.0</h2>
 <h3>New</h3>
 <ul>
@@ -34,20 +43,8 @@
 <ul>
 <li>Storage shows what your devboxes take on disk</li>
 </ul>
-<h2>0.34.0</h2>
-<h3>New</h3>
-<ul>
-<li>A devbox can be given a time to live</li>
-<li>A devbox's page shows how to reach it over SSH</li>
-<li>Choose which repository new devboxes are made from</li>
-<li>This Mac shows the VM a devbox holds</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Setup says a Mac can serve several repositories</li>
-</ul>
 ]]></description>
-            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.37.0/Chorus-0.37.0.zip" length="18182925" type="application/octet-stream" sparkle:edSignature="KUt8JzQUPvel47pTwrIUq7qoCttyMwO2zwXlKNi3zXqR1WUvYE9ronjzc4dgujM7UrJ+diOj9UklExnAXb7+CA=="/>
+            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.38.0/Chorus-0.38.0.zip" length="18293437" type="application/octet-stream" sparkle:edSignature="xxOUSNjDeQuwfRmhsD8NSdc6pbP1YA1xVsVKUmlokteVIHcJiVvpYY0CsNstTNA6XZ+VLW5SOfcKXpp2+LylAA=="/>
         </item>
     </channel>
 </rss>
