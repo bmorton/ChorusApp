@@ -10,6 +10,7 @@ Chorus is in beta.
 {{< cards >}}
   {{< card link="getting-started" title="Getting Started" subtitle="From nothing to one job running." >}}
   {{< card link="image" title="The Image" subtitle="macOS, Xcode, simulators and tools." >}}
+  {{< card link="shared-images" title="Shared Images" subtitle="One image for every repository." >}}
   {{< card link="network" title="Network" subtitle="What a job may reach." >}}
   {{< card link="caches" title="Caches" subtitle="Warm builds, kept safe." >}}
   {{< card link="devboxes" title="Devboxes" subtitle="A VM of your own, for an agent to work in." >}}
