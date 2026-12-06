@@ -1,5 +1,7 @@
 ---
-title: Documentation
+title: Using Chorus
+linkTitle: Documentation
+breadcrumbs: false
 ---
 
 Chorus is a Mac app that turns the Mac it runs on into a GitHub Actions
