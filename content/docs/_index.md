@@ -2,6 +2,11 @@
 title: Using Chorus
 linkTitle: Documentation
 breadcrumbs: false
+# The pages below are one level deep, so a breadcrumb would only repeat
+# the heading under it.
+cascade:
+  params:
+    breadcrumbs: false
 ---
 
 Chorus is a Mac app that turns the Mac it runs on into a GitHub Actions
