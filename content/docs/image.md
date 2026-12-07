@@ -78,11 +78,12 @@ chorus xcode add ~/Downloads/Xcode_27.xip
 
 ## The Library
 
-{{< shot name="library" alt="The Library page: Xcode archives, simulator runtimes and macOS restore images, each with its build, the repositories that use it and its size, and each repository's image." >}}
+{{< shot name="library" alt="The Library page: each repository's image first, then Xcode archives, simulator runtimes and macOS restore images, each with its build, the repositories that use it and its size." >}}
 
 **Library**, under This Mac in the app's sidebar, shows what the Mac
-keeps to build images from: Xcode archives, saved simulator runtimes,
-the macOS restore images Chorus fetched, and each repository's image.
+keeps to build images from: the images themselves first, then Xcode
+archives, saved simulator runtimes and the macOS restore images Chorus
+fetched.
 Each row says which repositories use it and how big it is.
 
 - **Add** an Xcode archive or an exported simulator runtime with the
