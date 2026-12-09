@@ -61,7 +61,7 @@ top of the **Library**.
 
 ## An image in the Library
 
-{{< shot name="named-image" height="772" alt="The Library with the image chorus-xcode27 opened at the top: it is ready, 53 GB, and under it what its lock pins, that it builds by itself, where it is kept, and three repositories that use it, two of which add tools of their own." >}}
+{{< shot name="named-image" height="772" alt="The Library with the image chorus-xcode27 opened at the top: it is ready, 53 GB, and under it what its lock pins, that it was built two days ago, and a pill for each of three repositories, one of which is still building." >}}
 
 Each image is a row at the top of the **Library**: its name, which is
 the `runs-on` label, whether this Mac has built it, what it holds and
@@ -69,14 +69,20 @@ how big it is. Until it is built, jobs that ask for it wait. Click the
 row to open it. A row that needs you opens by itself, with what to do.
 
 - **Holds** is what its lock pins.
-- **Builds** says whether this Mac builds it by itself.
-- **Kept in** is its file in the image repository.
-- **Used by** lists each repository that can use it, with what that
-  repository adds.
+- **Built** is when this Mac built it.
+- **Used by** has a pill for each repository on this Mac, since each
+  answers to the image's name. Click one to go to that repository. A
+  pill says more only while that repository's copy is not ready.
 
 The **…** on the row copies the `runs-on` line, opens the manifest on
 GitHub, builds the image now, and shows what the builder printed the
 last time.
+
+**Remove from This Mac…** in the same menu deletes the image from this
+Mac's disk, for every repository. Jobs that ask for it then wait. It is
+built again when its files change, or when you choose **Build Now**;
+until then it stays away, even if its manifest says `build: auto`. In
+Terminal: `chorus image remove chorus-xcode27`.
 
 A repository's own page lists the images under **Images**, and shows
 their names first among its `runs-on` labels. A repository that still
