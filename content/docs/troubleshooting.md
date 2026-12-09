@@ -1,11 +1,12 @@
 ---
 title: Troubleshooting
+description: "What to check when a job does not run, how Chorus updates itself, and how to remove Chorus and everything it put on the Mac."
 weight: 8
 ---
 
 ## What to check
 
-```
+```sh
 chorus doctor       # what this Mac lacks
 chorus status       # the daemon, its image and its VMs
 chorus image list   # image layers and the last build
@@ -33,8 +34,7 @@ The daemon's log is `~/Library/Logs/Chorus/chorusd.log`.
 Chorus looks for a new version once a day and offers it when there is
 one; Settings has the switch, and **Check for Updates…** looks now. After
 an update Chorus restarts its daemon by itself, once no job is running
-and no image is being built. This is in Chorus 0.22.0 and later; an
-older one is updated by hand, once.
+and no image is being built.
 
 To update by hand, quit Chorus, replace `Chorus.app` with the new one and
 open it. The daemon is still the old one at that point, and the overview
@@ -45,11 +45,41 @@ to finish first, taking no new ones meanwhile.
 
 ## Removing
 
-Click **Stop Daemon** in Chorus's Settings, delete `Chorus.app`, delete
-the VMs whose names start with `chorus-` (`tart list` shows them,
-`tart delete <name>` removes one), delete
-`~/Library/Application Support/Chorus`, and uninstall the GitHub App
-from your repository's settings.
+1. In Chorus's Settings, click **Stop Daemon**. This also takes the
+   daemon out of your login items. `chorus status` then says the daemon
+   is not running.
+2. Delete Chorus's VMs and images, whose names start with `chorus-`:
+
+   ```sh
+   tart list
+   tart delete <name>
+   ```
+
+   `tart list` then shows none that start with `chorus-`.
+3. If you installed the command-line tool, remove its link:
+
+   ```sh
+   rm /opt/homebrew/bin/chorus
+   ```
+
+4. Delete `Chorus.app`.
+5. Delete what Chorus kept: its settings, the GitHub App's key, the
+   cache volumes, the Xcode archives in its Library, and its logs.
+
+   ```sh
+   rm -rf ~/Library/Application\ Support/Chorus ~/Library/Logs/Chorus
+   ```
+
+6. On GitHub, uninstall the GitHub App from your repositories, then
+   delete the App itself: **Settings**, **Developer settings**,
+   **GitHub Apps**, the App, **Advanced**, **Delete GitHub App**.
+   Uninstalling alone leaves the App registered to your account.
+7. If nothing else on the Mac uses Tart and Softnet, uninstall them.
+   This also removes the permission Softnet was given in setup.
+
+   ```sh
+   brew uninstall openai/tools/tart openai/tools/softnet
+   ```
 
 ## Still stuck
 

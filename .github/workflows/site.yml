@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Every commit, for the date each page was last changed.
+          fetch-depth: 0
 
       # Hugo fetches the theme with Go, at the version go.mod pins.
       - name: Set up Go

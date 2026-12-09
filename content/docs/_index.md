@@ -1,5 +1,6 @@
 ---
 title: Using Chorus
+description: "How to set up and use Chorus, the Mac app that runs each GitHub Actions job for Xcode in a fresh macOS VM."
 linkTitle: Documentation
 breadcrumbs: false
 # The pages below are one level deep, so a breadcrumb would only repeat
@@ -23,7 +24,7 @@ Chorus is in beta.
   {{< card link="devboxes" title="Devboxes" subtitle="A VM of your own, for an agent to work in." >}}
   {{< card link="more" title="More Repositories and Macs" subtitle="Several repositories; shared jobs." >}}
   {{< card link="troubleshooting" title="Troubleshooting" subtitle="Checks, updating and removing." >}}
-  {{< card link="https://github.com/bmorton/ChorusApp/releases" title="Download" subtitle="Chorus.app, signed and notarized." >}}
+  {{< card link="https://github.com/bmorton/ChorusApp/releases/latest" title="Download" subtitle="Chorus.app, signed and notarized." >}}
 {{< /cards >}}
 
 Something wrong, or missing from these pages?

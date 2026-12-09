@@ -1,5 +1,6 @@
 ---
 title: Getting started
+description: "Set up Chorus on one Mac: install Tart and Softnet, create the GitHub App, build an image and run a first GitHub Actions job."
 weight: 1
 ---
 
@@ -15,8 +16,8 @@ right and this page is out of date; please say so in
 
 - An Apple silicon Mac that stays on and logged in. Chorus runs in your
   login session, so jobs wait while the Mac is asleep or logged out.
-- A recent macOS. `chorus doctor` and the app's setup page say whether
-  yours is new enough.
+- macOS 26 or later, which Softnet requires. `chorus doctor` and the
+  app's setup page check it.
 - Memory for the VMs: 16 GB runs one job at a time, 32 GB runs two.
   macOS allows two macOS VMs at once, so two is the most.
 - Free disk space. An image with one Xcode and two simulator runtimes
@@ -31,17 +32,23 @@ right and this page is out of date; please say so in
 
 ## 1. Install Tart and Softnet
 
-```
+```sh
+brew trust openai/tools
 brew install openai/tools/tart openai/tools/softnet
 ```
 
 Tart runs the VMs. Softnet filters their network, and needs permission to
 do that; the app shows the exact command in the next step.
 
+Both are published in OpenAI's Homebrew tap, `openai/tools`; the
+`cirruslabs/cli` tap they used to be in is no longer updated. Homebrew 6
+and later installs from a tap like this only after `brew trust`. An
+older Homebrew has no such command: leave that line out.
+
 ## 2. Install Chorus
 
-Download the latest `Chorus-….zip` from the
-[Releases](https://github.com/bmorton/ChorusApp/releases) page, unzip it, move `Chorus.app` to
+Download the zip from the
+[latest release](https://github.com/bmorton/ChorusApp/releases/latest), unzip it, move `Chorus.app` to
 Applications and open it. Its window opens, and it appears in the Dock
 and the menu bar.
 
@@ -102,10 +109,12 @@ with.
 Add your Xcode archive to this Mac's library, then pin the manifest to
 exact versions:
 
-```
+```sh
 chorus xcode add ~/Downloads/Xcode_27.xip
-chorus image lock -C /path/to/your/checkout
+chorus image lock -C <checkout>
 ```
+
+`<checkout>` is the folder your repository is checked out in.
 
 `chorus image lock` writes `.chorus/image.lock` beside the manifest.
 Commit both files and get them onto the repository's default branch.
@@ -116,28 +125,9 @@ Chorus reads them from there and nowhere else.
 Within a few minutes the app's overview says the repository's lock pins an
 image that is not built.
 
-To serve another repository from the same Mac, click **+** at the top
-of the sidebar and tick it in the list. If the GitHub App is not
-installed on it yet, **Choose More on GitHub…** opens GitHub so that you
-can add it. The repositories share
-the Mac's two VMs. Each has its own `.chorus/image.yaml` and lock, or
-runs on a [shared image](../shared-images) and needs neither.
+Click **Build Image**, or run:
 
-To have a second Mac share the first one's jobs, set it up the same way,
-then open the repository's page in its sidebar and enter the label your
-workflows ask for (the first Mac's `runs-on` label) under **Sharing Jobs
-with Other Macs**.
-GitHub then gives each job to one of the Macs.
-
-If this Mac's library lacks the Xcode the lock pins, as on a second Mac
-that joins a repository already set up, **Needs You** says which one it
-needs. **Download Xcode from Apple** opens Apple's download page, and
-**Add Xcode Archive…** takes the `.xip` once it has downloaded. The
-app's [Library](../image/#the-library) page shows what the Mac keeps.
-
-Then click **Build Image**, or run:
-
-```
+```sh
 chorus image build
 ```
 
@@ -146,9 +136,11 @@ nobody typing, then adds Xcode, the simulators, your tools and the Actions
 runner. Expect about an hour. Later builds reuse whatever has not changed,
 so adding a tool takes minutes.
 
-`chorus status` and the app show how far a build is.
+`chorus status` and the app show which layer a build is on. When it is
+done, the overview says **Ready for jobs**.
 
-{{< shot name="overview-image-building" alt="The overview while an image is being built, layer by layer." >}}
+To serve more repositories from this Mac, or to have a second Mac share
+its jobs, see [More repositories and Macs](../more).
 
 ## 6. Run a job
 
@@ -159,7 +151,7 @@ jobs:
   test:
     runs-on: chorus-myrepo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
@@ -183,34 +175,7 @@ its log, the network names it asked for and where its time went.
 - **Time limit.** A VM is force-stopped after its time limit, which the
   overview shows.
 
-## When something is wrong
+## When something is wrong, and updating or removing Chorus
 
-```
-chorus doctor       # what this Mac lacks
-chorus status       # the daemon, its image and its VMs
-chorus image list   # image layers and the last build
-chorus cache list   # cache volumes, and why the last one was kept or not
-```
-
-The daemon's log is `~/Library/Logs/Chorus/chorusd.log`.
-
-## Updating and removing
-
-Chorus looks for a new version once a day and offers it when there is
-one; Settings has the switch, and **Check for Updates…** looks now. After
-an update Chorus restarts its daemon by itself, once no job is running
-and no image is being built. This is in Chorus 0.22.0 and later; an
-older one is updated by hand, once.
-
-To update by hand, quit Chorus, replace `Chorus.app` with the new one and
-open it. The daemon is still the old one at that point, and the overview
-says so: click **Restart Daemon**. If jobs are running it waits for them
-to finish first, taking no new ones meanwhile.
-
-`chorus version` shows the tool's build and the running daemon's.
-
-To remove Chorus: click **Stop Daemon** in Chorus's Settings, delete
-`Chorus.app`, delete the VMs whose names start with `chorus-` (`tart list`
-shows them, `tart delete <name>` removes one), delete
-`~/Library/Application Support/Chorus`, and uninstall the GitHub App from
-your repository's settings.
+[Troubleshooting](../troubleshooting) has what to check when a job does
+not run, how Chorus updates itself, and how to remove it.

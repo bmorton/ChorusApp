@@ -1,5 +1,6 @@
 ---
 title: More repositories and Macs
+description: "Serve several repositories from one Mac, share a repository's jobs between Macs, and take a Mac out of service for a while."
 weight: 7
 ---
 
@@ -20,7 +21,7 @@ the rest: rebuild its image, clear its cache, or stop serving it.
   on a [shared image](../shared-images) and needs neither.
 - Each has its own network mode and its own caches.
 
-{{< shot name="repository-changes" height="952" alt="A repository's page, with two of its settings changed and waiting to be applied." caption="A repository's page. Settings are changed freely and applied together, with one restart of the daemon. This page is in the release after 0.23.0." >}}
+{{< shot name="repository-changes" alt="A repository's page, with two of its settings changed and waiting to be applied." caption="A repository's page. Settings are changed freely and applied together, with one restart of the daemon. If jobs are running, the daemon takes no new ones, lets them finish, and restarts then." >}}
 
 Chorus serves private repositories you administer. It does not serve
 public ones, where anyone can open a pull request that would run on
@@ -29,13 +30,15 @@ your Mac.
 ## Sharing jobs between Macs
 
 Set up a second Mac the same way as the first. Then open the
-repository's page in its sidebar and, under **Sharing Jobs with Other
-Macs**, enter the label your workflows ask for: the first Mac's
-`runs-on` label. GitHub gives each job to one of the Macs.
+repository's page in its sidebar and, in **Shared label**, enter the
+label your workflows ask for: the first Mac's `runs-on` label. GitHub
+gives each job to one of the Macs.
 
 Each Mac has its own GitHub App, builds its own image and keeps its own
-caches. If a Mac's library lacks the Xcode the lock pins, the app says
-which one it needs and takes the `.xip` once you have downloaded it.
+caches. If a Mac's Library lacks the Xcode the lock pins, **Needs You**
+on the overview says which one it needs. **Download Xcode from Apple**
+opens Apple's download page, and **Add Xcode Archive…** takes the `.xip`
+once it has downloaded.
 
 ## Taking a Mac out for a while
 

@@ -1,5 +1,6 @@
 ---
 title: Devboxes
+description: "A devbox is a macOS VM you keep and work in, made for a coding agent such as Claude Code, behind the same network rules as a job."
 weight: 6
 ---
 
@@ -18,7 +19,7 @@ Name it, choose the repository whose image to clone, tick what it may
 reach, and create it. Its page has **Open Terminal**, which starts it and
 opens Terminal on it.
 
-{{< shot name="new-devbox" class="narrow" width="560" height="445" alt="The New Devbox sheet: a name, a repository, Restricted or Observe with groups to tick, and when to suspend it." >}}
+{{< shot name="new-devbox" class="narrow" alt="The New Devbox sheet: a name, a repository, Restricted or Observe with groups to tick, and when to suspend it." >}}
 
 The same from the command line:
 
@@ -30,7 +31,7 @@ chorus box shell agent
 `create` clones a repository's image: the one you name with `-profile
 <runs-on name>`, or else the one you chose for new devboxes, or else
 the first this Mac serves. Choose with `chorus box default <runs-on
-name>`, or "Use for New Devboxes" in a repository's menu in the app. A
+name>`, or **Use for New Devboxes** in a repository's menu in the app. A
 repository can exist only for this: one whose `.chorus/image.yaml`
 describes the machine you like to work in, and which never sends a job. `shell`
 starts the box and gives you a terminal in it. Sign in to your agent and

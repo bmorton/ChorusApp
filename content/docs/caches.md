@@ -1,5 +1,6 @@
 ---
 title: Caches
+description: "Cache volumes give every job a warm build, and only a successful push to the default branch can replace one."
 weight: 5
 ---
 
@@ -45,13 +46,19 @@ on Chorus: the volume is already there when the job starts.
 `chorus cache list` shows each cache volume and why the last one was
 kept or thrown away.
 
+## How big a cache gets
+
+A cache volume holds up to 40 GB. One that is more than nine tenths full
+when a push to the default branch would replace it is started over
+empty instead. A new Xcode starts a new volume.
+
 ## Starting a cache over
 
 A cache that has gone wrong can be thrown away: on the repository's page
 in the app, **…** in the toolbar, then **Clear Cache…**; or
 
-```
-chorus cache clear <runs-on label>
+```sh
+chorus cache clear <runs-on-label>
 ```
 
 Its next jobs build from nothing, and the next push to the default

@@ -1,5 +1,6 @@
 ---
 title: Shared images
+description: "Keep one image in one repository and run every repository's jobs on it by name, with optional tools for a single repository."
 weight: 3
 ---
 
@@ -18,15 +19,13 @@ and no lock. That matters for a repository whose owner has no Xcode
 archive to lock against, such as a family member's: they add one line
 to a workflow and nothing else.
 
-This is in Chorus 0.38.0 and later.
-
 ## The image repository
 
 Pick a repository of your own to keep images in. It can be private, and
 it can be one that also builds on the Mac. Each image is two files on
 its default branch:
 
-```
+```text
 .chorus/images/chorus-xcode27.yaml
 .chorus/images/chorus-xcode27.lock
 ```
@@ -37,8 +36,8 @@ characters. A Mac serves at most 8 images.
 
 Write the lock on a Mac whose Library holds the Xcode:
 
-```
-chorus image lock -C /path/to/checkout -image chorus-xcode27
+```sh
+chorus image lock -C <checkout> -image chorus-xcode27
 ```
 
 Commit both files and merge them.
@@ -49,11 +48,11 @@ The Mac's GitHub App has to be installed on the image repository, as on
 any repository the Mac serves. Then name it in **Settings**, under
 **Images**, or run
 
-```
-chorus image repository you/your-images
+```sh
+chorus image repository <owner>/<repository>
 ```
 
-{{< shot name="named-settings-images" width="460" height="673" class="narrow" alt="Settings, with an Images section: the image repository's name, and a line saying it lists one image, chorus-xcode27." >}}
+{{< shot name="named-settings-images" class="narrow" alt="Settings, with an Images section: the image repository's name, and a line saying it lists one image, chorus-xcode27." >}}
 
 Nothing restarts. Within a moment every repository on the Mac answers
 to `runs-on` with each image's name, and the images are listed at the
@@ -61,7 +60,7 @@ top of the **Library**.
 
 ## An image in the Library
 
-{{< shot name="named-image" height="772" alt="The Library with the image chorus-xcode27 opened at the top: it is ready, 53 GB, and under it what its lock pins, that it was built two days ago, and a pill for each of three repositories, one of which is still building." >}}
+{{< shot name="named-image" alt="The Library with the image chorus-xcode27 opened at the top: it is ready, 53 GB, and under it what its lock pins, that it was built two days ago, and a pill for each of three repositories, one of which is still building." >}}
 
 Each image is a row at the top of the **Library**: its name, which is
 the `runs-on` label, whether this Mac has built it, what it holds and
@@ -86,8 +85,8 @@ Terminal: `chorus image remove chorus-xcode27`.
 
 A repository's own page lists the images under **Images**, and shows
 their names first among its `runs-on` labels. A repository that still
-has a manifest and lock of its own keeps its own label too, until both
-files are gone.
+has a `version: 1` manifest of its own keeps its own label too, until
+that file is deleted or replaced by a `version: 2` one.
 
 ## Building by itself
 
@@ -147,13 +146,27 @@ that name once no job is running on it.
 
 ## Moving a repository that has its own image
 
-1. Change `runs-on` in its workflows to the shared image's name.
-2. Move what only this repository needs into a `version: 2` file, as
-   above.
-3. Delete `.chorus/image.lock`.
+Both labels work until you finish: the repository's own runs its own
+image, and the shared name runs the shared one. So the move can be made
+in two pull requests.
 
-Until then both labels work: the repository's own runs its own image,
-and the shared name runs the shared one.
+1. Change `runs-on` in its workflows to the shared image's name, and
+   merge. Its jobs now run on the shared image.
+2. In one commit, delete `.chorus/image.lock`, and either delete
+   `.chorus/image.yaml` or rewrite it as a `version: 2` file that holds
+   only what this repository adds, as above. Merge it.
+
+Do both halves of step 2 together. A `version: 1` manifest left with no
+lock is an error, which the repository's page reports.
+
+| File | Afterwards |
+| --- | --- |
+| `.chorus/image.lock` | Gone. |
+| `.chorus/image.yaml` | Gone, or a `version: 2` file with `brew`, `tools`, `defaults`, `run` and `caches` only. |
+
+Within about five minutes the repository stops running an image of its
+own, and its page shows the shared images' names as its `runs-on`
+labels.
 
 ## What to know
 

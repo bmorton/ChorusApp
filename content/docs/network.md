@@ -1,5 +1,6 @@
 ---
 title: Network
+description: "What a job's VM may reach in Restricted and Observe modes, the hostnames each network group admits, and how to allow more."
 weight: 4
 ---
 
@@ -9,10 +10,15 @@ Mac itself, your local network, or the other VM.
 
 You choose one of two modes for each repository, on its page in the app.
 
+Two things on the Mac enforce the mode. Softnet, which carries the VM's
+network, drops what the mode does not permit. A proxy that Chorus runs
+on the Mac, and that the VM is set up to use, admits or refuses each
+request by the name it asks for.
+
 | Mode | A job can reach | Good for |
 | --- | --- | --- |
 | Restricted | GitHub, and what you tick | Everything, once you know what a job needs. This is the default. |
-| Observe | Any public address, each one recorded by name | Finding out what a job needs |
+| Observe | Any public address; what it asks the proxy for is recorded by name | Finding out what a job needs |
 
 ## Restricted: groups you tick
 
@@ -32,9 +38,9 @@ test jobs. The sheet that adds a repository offers the same boxes.
 
 From the command line:
 
-```
-chorus repo set -groups apple,signing <runs-on label>
-chorus repo set -groups none <runs-on label>
+```sh
+chorus repo set -groups apple,signing <runs-on-label>
+chorus repo set -groups none <runs-on-label>
 ```
 
 ## What each group admits
@@ -72,7 +78,9 @@ iCloud's own names are left out on purpose.
 Apple serves the two unencrypted ones no other way; what they answer is
 signed by Apple, so it does not depend on the connection being private.
 If a release still stops with this group ticked alone, tick Apple
-developer services as well, and tell us which name it was.
+developer services as well, and
+[open an issue](https://github.com/bmorton/ChorusApp/issues) saying
+which name it was.
 
 **Claude Code**:
 
@@ -87,16 +95,14 @@ Left out on purpose, for you to allow if you want them: the package
 registry it installs plugins from, its telemetry, and connectors from
 claude.ai.
 
-Chorus's Help menu opens this page.
-
 ## Allowing more names
 
 In Restricted mode you can also allow hostnames of your own for a
 repository, such as a package registry: on the repository's page in the
 app, or with
 
-```
-chorus repo set -allow registry.example.com,*.example.org <runs-on label>
+```sh
+chorus repo set -allow registry.example.com,*.example.org <runs-on-label>
 ```
 
 What is ticked and what is allowed are kept on your Mac. Neither ever
@@ -105,10 +111,14 @@ own access.
 
 ## Observe
 
-In Observe mode a job reaches any public address, and what it asks for
-is recorded by name. Use it to find out what a job needs, then go back
-to Restricted and tick only that. Software that ignores proxy settings
-connects directly and is not recorded.
+In Observe mode a job reaches any public address, and what it asks the
+proxy for is recorded by name. Use it to find out what a job needs, then
+go back to Restricted and tick only that.
+
+The record is not complete. In Observe mode the VM can also connect to a
+public address directly, so software that ignores proxy settings gets
+through and is not recorded. Restricted mode has no such gap: the proxy
+is the VM's only way out, so software that ignores it reaches nothing.
 
 ## Seeing what a job asked for
 

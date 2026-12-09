@@ -3,6 +3,8 @@ title = "Chorus"
 locale = "en-us"
 
 enableInlineShortcodes = true
+# The date under each page is that of its last commit.
+enableGitInfo = true
 
 [module]
   [[module.imports]]
@@ -23,7 +25,7 @@ enableInlineShortcodes = true
   [[menu.main]]
     name = "Download"
     weight = 2
-    url = "https://github.com/bmorton/ChorusApp/releases"
+    url = "https://github.com/bmorton/ChorusApp/releases/latest"
   [[menu.main]]
     name = "Search"
     weight = 3
@@ -37,6 +39,11 @@ enableInlineShortcodes = true
       icon = "github"
 
 [params]
+  displayUpdatedDate = true
+  dateFormat = "January 2, 2006"
+  [params.editURL]
+    enable = true
+    base = "https://github.com/bmorton/ChorusApp/edit/main/content"
   [params.navbar]
     displayTitle = true
     displayLogo = false

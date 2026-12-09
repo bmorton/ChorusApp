@@ -1,5 +1,6 @@
 ---
 title: The image
+description: "Declare the macOS, Xcode, simulators and tools of a job's VM in .chorus/image.yaml, pin them with a lock, and move to a new Xcode."
 weight: 2
 ---
 
@@ -55,7 +56,7 @@ keys above.
 ## Changing the image
 
 1. Edit `image.yaml` on a branch.
-2. Run `chorus image lock -C /path/to/your/checkout` on a Mac that runs
+2. Run `chorus image lock -C <checkout>` on a Mac that runs
    Chorus. It rewrites `image.lock`.
 3. Commit both files and merge them to the default branch.
 4. Chorus notices within a few minutes and builds the new image.
@@ -72,7 +73,7 @@ downloads it. Download the `.xip` from
 add it to the Mac's library: drop the file on the app's **Library**
 page, or run
 
-```
+```sh
 chorus xcode add ~/Downloads/Xcode_27.xip
 ```
 
