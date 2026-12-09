@@ -3,15 +3,24 @@
     <channel>
         <title>Chorus</title>
         <item>
-            <title>0.39.2</title>
-            <pubDate>Sun, 06 Dec 2026 23:13:10 -0800</pubDate>
+            <title>0.40.0</title>
+            <pubDate>Wed, 09 Dec 2026 00:02:42 -0800</pubDate>
             <link>https://chorus.bmorton.dev/</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.39.2</sparkle:fullReleaseNotesLink>
-            <sparkle:version>271</sparkle:version>
-            <sparkle:shortVersionString>0.39.2</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/bmorton/ChorusApp/releases/tag/v0.40.0</sparkle:fullReleaseNotesLink>
+            <sparkle:version>274</sparkle:version>
+            <sparkle:shortVersionString>0.40.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;line-height:1.45;margin:12px 14px}h2{font-size:15px;margin:14px 0 2px}h2:first-of-type{margin-top:0}h3{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:10px 0 2px}ul{margin:0;padding-left:18px}li{margin:2px 0}code{font:12px ui-monospace,monospace}</style>
+<h2>0.40.0</h2>
+<h3>New</h3>
+<ul>
+<li>A shared image says when this Mac built it, and Remove from This Mac takes it off the disk until you want it again</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>A Mac with shared images no longer says a repository's image was set by hand when an old hand-made image is on its disk</li>
+</ul>
 <h2>0.39.2</h2>
 <h3>Fixed</h3>
 <ul>
@@ -32,13 +41,8 @@
 <ul>
 <li>A Mac whose Softnet has lost its rights says so, with the command that fixes it, and a failed image build is tried once rather than once per repository</li>
 </ul>
-<h2>0.38.1</h2>
-<h3>Fixed</h3>
-<ul>
-<li>A shared image no longer reads as "the GitHub App may not read" on a Mac whose App already has Contents access</li>
-</ul>
 ]]></description>
-            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.39.2/Chorus-0.39.2.zip" length="18319759" type="application/octet-stream" sparkle:edSignature="LGvUdwQC5zHyjyiYGUsVoF8pMXcZX2iv9QNBMW1BYiMllzxrhkxRtq2zI4R6uqjBBQyO6mi5cFdYSXJ7A0hyBA=="/>
+            <enclosure url="https://github.com/bmorton/ChorusApp/releases/download/v0.40.0/Chorus-0.40.0.zip" length="18342789" type="application/octet-stream" sparkle:edSignature="l0ep1Av1ERFY2EMSrDjJKpla82OXbP2RqwhnWyToMpzJDExCOrS5nUuWfSTAsm82BeI9EYkHlfm4KNTr7ud5AA=="/>
         </item>
     </channel>
 </rss>
