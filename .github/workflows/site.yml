@@ -4,12 +4,22 @@ name: Site
 # every pull request, and on a push to main publishes it to GitHub Pages,
 # which serves it at chorus.bmorton.dev (static/CNAME).
 #
+# The update feed, appcast.xml, is not a file of this repository's: it is
+# a file of the latest release, signed by the release that made it, and
+# each build of the site takes it from there. A release asks for the site
+# to be built again (a repository_dispatch named "feed") once its files
+# are up, so nothing but a merged pull request ever writes to main.
+# "Run workflow" builds and publishes by hand, should that request fail.
+#
 # Needs Pages set to build from GitHub Actions (Settings > Pages).
 on:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  repository_dispatch:
+    types: ["feed"]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -39,6 +49,28 @@ jobs:
           hugo-version: "0.164.0"
           extended: true
 
+      # Until the first release that carries its feed as a file of its
+      # own, the copy in static/ is the feed; after it, that copy can go
+      # and a release without one should fail here.
+      - name: Take the update feed from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          has=$(gh release view "$tag" --json assets --jq '[.assets[].name] | index("appcast.xml") != null')
+          if [ "$has" = "true" ]; then
+            gh release download "$tag" --pattern appcast.xml --dir "$RUNNER_TEMP/feed"
+            # A feed that names another version than its release is not
+            # one to publish.
+            grep -q "<sparkle:shortVersionString>${tag#v}</sparkle:shortVersionString>" "$RUNNER_TEMP/feed/appcast.xml"
+            cp "$RUNNER_TEMP/feed/appcast.xml" static/appcast.xml
+            echo "The update feed is $tag's own."
+          else
+            echo "::notice::$tag has no appcast.xml; the copy in static/ is published."
+          fi
+          grep -q "<sparkle:version>" static/appcast.xml
+
       - name: Build
         run: hugo --minify
 
@@ -53,7 +85,7 @@ jobs:
           retention-days: 3
 
       - name: Keep the site for the deploy
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public
@@ -61,7 +93,7 @@ jobs:
   deploy:
     name: Publish to GitHub Pages
     needs: build
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
