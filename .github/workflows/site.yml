@@ -59,17 +59,19 @@ jobs:
         run: |
           tag=$(gh release view --json tagName --jq .tagName)
           has=$(gh release view "$tag" --json assets --jq '[.assets[].name] | index("appcast.xml") != null')
-          if [ "$has" = "true" ]; then
-            gh release download "$tag" --pattern appcast.xml --dir "$RUNNER_TEMP/feed"
-            # A feed that names another version than its release is not
-            # one to publish.
-            grep -q "<sparkle:shortVersionString>${tag#v}</sparkle:shortVersionString>" "$RUNNER_TEMP/feed/appcast.xml"
-            cp "$RUNNER_TEMP/feed/appcast.xml" static/appcast.xml
-            echo "The update feed is $tag's own."
-          else
-            echo "::notice::$tag has no appcast.xml; the copy in static/ is published."
+          # No copy is kept here to fall back on: a site without the
+          # latest release's feed is not published.
+          if [ "$has" != "true" ]; then
+            echo "::error::$tag has no appcast.xml. Upload it to that release (Chorus's scripts/publish-public.sh does), then run this workflow again."
+            exit 1
           fi
-          grep -q "<sparkle:version>" static/appcast.xml
+          gh release download "$tag" --pattern appcast.xml --dir "$RUNNER_TEMP/feed"
+          # A feed that names another version than its release is not
+          # one to publish.
+          grep -q "<sparkle:shortVersionString>${tag#v}</sparkle:shortVersionString>" "$RUNNER_TEMP/feed/appcast.xml"
+          grep -q "<sparkle:version>" "$RUNNER_TEMP/feed/appcast.xml"
+          cp "$RUNNER_TEMP/feed/appcast.xml" static/appcast.xml
+          echo "The update feed is $tag's own."
 
       - name: Build
         run: hugo --minify

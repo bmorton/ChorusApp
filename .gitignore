@@ -1,3 +1,5 @@
 /public/
 /resources/
 .hugo_build.lock
+# The update feed is taken from the latest release when the site is built.
+/static/appcast.xml
