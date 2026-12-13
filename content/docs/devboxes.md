@@ -24,13 +24,13 @@ opens Terminal on it.
 The same from the command line:
 
 ```sh
-chorus box create agent
-chorus box shell agent
+chorus devbox create agent
+chorus devbox shell agent
 ```
 
 `create` clones a repository's image: the one you name with `-profile
 <runs-on name>`, or else the one you chose for new devboxes, or else
-the first this Mac serves. Choose with `chorus box default <runs-on
+the first this Mac serves. Choose with `chorus devbox default <runs-on
 name>`, or **Use for New Devboxes** in a repository's menu in the app. A
 repository can exist only for this: one whose `.chorus/image.yaml`
 describes the machine you like to work in, and which never sends a job. `shell`
@@ -45,7 +45,7 @@ The terminal is an ordinary login shell, and it ends when you close
 the window, taking what was running in it along. For work that should
 carry on with no window open, such as an agent left to finish a task,
 run a terminal multiplexer such as tmux inside the box and start the
-work there; `chorus box shell agent` and then `tmux attach` brings you
+work there; `chorus devbox shell agent` and then `tmux attach` brings you
 back to it. macOS has no tmux of its own, so it has to be in the
 repository's image or installed in the box. Suspending a box keeps
 everything in it, a tmux session included.
@@ -59,7 +59,7 @@ new box takes its repository's mode, that repository's groups with
 otherwise:
 
 ```sh
-chorus box create -egress restricted -groups claude-code -allow registry.npmjs.org agent
+chorus devbox create -network restricted -groups claude-code -allow registry.npmjs.org agent
 ```
 
 `create` says what the box was given. It is set when the box is made;
@@ -80,11 +80,11 @@ bounds where it can send them: give a box only what its work needs.
 ## Suspend, shut down, delete
 
 ```sh
-chorus box list             # your devboxes and where each stands
-chorus box suspend agent    # put it away with everything still running
-chorus box start agent      # carry it on from where it was
-chorus box stop agent       # shut it down; its disk is kept
-chorus box delete agent     # delete it, with everything in it
+chorus devbox list             # your devboxes and where each stands
+chorus devbox suspend agent    # put it away with everything still running
+chorus devbox start agent      # carry it on from where it was
+chorus devbox stop agent       # shut it down; its disk is kept
+chorus devbox delete agent     # delete it, with everything in it
 ```
 
 Suspending takes about half a minute and saves the box's memory with its
@@ -93,12 +93,12 @@ when you start the box.
 
 A box that sits idle is suspended for you after two hours, so that a
 forgotten one does not keep a VM from your jobs. Idle means no terminal
-open on it through `chorus box shell` and a quiet processor. Set another
+open on it through `chorus devbox shell` and a quiet processor. Set another
 time when you make it, or none:
 
 ```sh
-chorus box create -idle 8h agent
-chorus box create -idle never agent
+chorus devbox create -idle 8h agent
+chorus devbox create -idle never agent
 ```
 
 When Chorus restarts, for an update or otherwise, a running box is
@@ -110,7 +110,7 @@ A box is kept until you delete it, unless you give it a time to live
 when you make it:
 
 ```sh
-chorus box create -ttl 7d scratch
+chorus devbox create -ttl 7d scratch
 ```
 
 or the **Delete** choice in the app's New Devbox sheet. Once that time
@@ -133,9 +133,9 @@ box takes neither.
 ## Commands and files
 
 ```sh
-chorus box exec agent xcodebuild -version      # run one command
-chorus box cp notes.md agent:work/notes.md     # copy a file in
-chorus box cp agent:work/build.log .           # and one out
+chorus devbox exec agent xcodebuild -version      # run one command
+chorus devbox cp notes.md agent:work/notes.md     # copy a file in
+chorus devbox cp agent:work/build.log .           # and one out
 ```
 
 A path in the box is absolute, or starts from its home folder. One file
@@ -148,21 +148,21 @@ For an editor that works over SSH, for `scp` and `rsync`, or simply
 because you prefer it:
 
 ```sh
-chorus box ssh agent                    # ssh into it
-chorus box ssh-config >> ~/.ssh/config  # then: ssh agent.chorus
+chorus devbox ssh agent                    # ssh into it
+chorus devbox ssh-config >> ~/.ssh/config  # then: ssh agent.chorus
 ```
 
 After the second line, anything that speaks SSH reaches the box as
 `<name>.chorus`. Run it again when you make another box.
 
 This is still not the network. `ssh` on your Mac talks to the box
-through Chorus, the same way `chorus box shell` does, and nothing in
+through Chorus, the same way `chorus devbox shell` does, and nothing in
 the box listens for a connection. It works only from the Mac the box is
 on.
 
 - Chorus keeps one key for devboxes, on your Mac, and adds its public
   half to the box's `authorized_keys`. It is not a secret.
-- When you log in, the box greets you as `chorus box shell` does. For
+- When you log in, the box greets you as `chorus devbox shell` does. For
   SSH that greeting is the box's `/etc/motd`, which Chorus writes as
   you connect; `touch ~/.hushlogin` in the box silences it.
 - Your SSH agent is not forwarded, and neither is X11 or any port. A
