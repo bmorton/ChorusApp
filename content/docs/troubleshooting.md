@@ -24,6 +24,11 @@ The daemon's log is `~/Library/Logs/Chorus/chorusd.log`.
   reaches GitHub and what you ticked for its repository, and nothing
   else. The failed job's page lists what it was refused and which box
   would admit it. See [Network](../network).
+- **A repository "is not being served: GitHub is not answering, and is
+  being asked again".** GitHub's job queue failed for that repository.
+  Chorus asks again by itself, after a wait that grows to two minutes,
+  and takes its jobs again when GitHub answers; jobs queued meanwhile
+  wait. `chorus retry` asks now instead of at the end of the wait.
 - **A job stops partway.** A VM is force-stopped after its time limit,
   which the overview shows.
 - **The image will not build.** The overview's **Needs You** list says
