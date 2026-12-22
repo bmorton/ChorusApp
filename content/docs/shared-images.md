@@ -168,6 +168,23 @@ Within about five minutes the repository stops running an image of its
 own, and its page shows the shared images' names as its `runs-on`
 labels.
 
+## Getting the disk back
+
+A repository's old image stays on the Mac after the move: Chorus does
+not delete an image because one reading of GitHub said its files were
+gone. When every repository that used it has moved, remove it yourself.
+The Library says how many layers no repository or image uses, with
+**Remove Now…** beside it; the same is in the **…** menu of This Mac as
+**Remove Layers Not in Use…**. In Terminal:
+
+```sh
+chorus image tidy -n   # what would go
+chorus image tidy      # remove it
+```
+
+Everything a repository, an image or a running job uses is kept. It
+waits while an image is building.
+
 ## What to know
 
 - A repository still has to be added to the Mac. GitHub has no runner
