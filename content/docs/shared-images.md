@@ -172,6 +172,14 @@ labels.
 
 - A repository still has to be added to the Mac. GitHub has no runner
   that serves repositories nobody named.
+- Once a repository has no image of its own, its own label runs
+  nothing, and the Mac stops listening for it within about five
+  minutes. A workflow that still says that label waits.
+- A Mac serves up to 32 repositories, and answers to up to 64 labels
+  in all: one for each repository and shared image, and one more for
+  each repository that keeps an image of its own. What would pass that
+  is left out, and Chorus says which on **This Mac**; in Terminal,
+  `chorus status`.
 - Every Mac that should take a shared image's jobs needs the same Xcode
   archive in its Library and the same image repository named.
 - A new Xcode is one change in the image repository. It rebuilds every
